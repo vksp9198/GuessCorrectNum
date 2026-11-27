@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d25" />
+  <title>Number Guessing Game</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">🎮</span><span>Number Quest</span></div>
+      <button class="icon-button" id="helpButton" aria-label="Show game instructions" title="Instructions">?</button>
+    </header>
+
+    <section class="hero" id="intro">
+      <div class="eyebrow">A LITTLE CHALLENGE FOR YOU</div>
+      <h1>Guess the <span>Number!</span></h1>
+      <p class="subtitle">Can you find the secret number between <strong>1 and 100</strong>?</p>
+      <div class="rule-card">
+        <span class="rule-icon">🎯</span>
+        <div><strong>10 attempts</strong><p>Use the hints to get closer to the answer.</p></div>
+      </div>
+    </section>
+
+    <section class="game-card" aria-labelledby="gameHeading">
+      <div class="game-topline">
+        <div class="attempt-label"><span>🏆</span> Attempts</div>
+        <div class="attempt-count"><span id="attempts">10</span> <small>/ 10</small></div>
+      </div>
+      <div class="progress-track" aria-label="Attempts remaining">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <h2 id="gameHeading">Make your guess</h2>
+      <p class="game-instruction">Enter any whole number from 1 to 100</p>
+
+      <form id="guessForm" novalidate>
+        <label for="guessInput" class="sr-only">Your guess, between 1 and 100</label>
+        <div class="input-wrap">
+          <input id="guessInput" type="number" inputmode="numeric" min="1" max="100" step="1" placeholder="e.g. 42" autocomplete="off" />
+        </div>
+        <button class="submit-button" id="submitButton" type="submit"><span>➤</span> Submit Guess</button>
+      </form>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite">Your first guess is waiting! ✨</div>
+
+      <div class="guess-section">
+        <div class="section-heading"><span>Previous guesses</span><span class="mini-label" id="guessCount">0 guesses</span></div>
+        <div id="guessList" class="guess-list" aria-label="Previous guesses"><span class="empty-guesses">Your guesses will appear here</span></div>
+      </div>
+
+      <div class="remaining-line"><span>⏳ Guesses remaining</span><strong id="remainingBadge">10</strong></div>
+
+      <div class="action-row">
+        <button class="secondary-button" id="resetButton" type="button">↻ Reset</button>
+        <button class="secondary-button" id="newGameButton" type="button">⌂ New game</button>
+      </div>
+    </section>
+
+    <section class="result-card hidden" id="resultCard" aria-live="polite">
+      <div class="result-symbol" id="resultSymbol">🎉</div>
+      <h2 id="resultTitle">You did it!</h2>
+      <p id="resultMessage"></p>
+      <div class="result-number"><span>Secret number</span><strong id="secretNumber">—</strong></div>
+      <div class="result-score" id="scoreLine"></div>
+      <button class="submit-button play-again" id="playAgainButton" type="button">↻ Play again</button>
+    </section>
+
+    <footer>Made for curious minds <span>✦</span></footer>
+  </main>
+
+  <dialog id="helpDialog">
+    <div class="dialog-content">
+      <button class="dialog-close" id="closeHelp" aria-label="Close instructions">×</button>
+      <h2>How to play</h2>
+      <ol>
+        <li>A secret number is chosen from 1 to 100.</li>
+        <li>Enter a whole number and submit your guess.</li>
+        <li>You'll be told whether the secret number is higher or lower.</li>
+        <li>You have 10 attempts to find it.</li>
+        <li>Guess correctly to win. Good luck!</li>
+      </ol>
+      <button class="submit-button" id="gotItButton" type="button">Got it!</button>
+    </div>
+  </dialog>
+
+  <script src="game.js"></script>
+</body>
+</html>
